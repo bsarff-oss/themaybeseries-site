@@ -182,15 +182,14 @@ const latestDate = articles[0]?.date || new Date().toISOString().slice(0, 10);
   const body = `<section class="hero">
   <div class="wrap">
     <p class="eyebrow">The Maybe Series</p>
-    <h1><span class="big">Maybe</span> you’ve outgrown that<span class="q">.</span></h1>
-    <p class="lede">${esc(cfg.tagline)}</p>
-    <p class="promise">Become more honest so you can become more free.</p>
+    <h1><span class="big">Maybe</span> it’s not them<span class="q">.</span></h1>
+    <p class="lede">Become more honest so you can become more free.</p>
     <p class="cta"><a class="btn" href="${root}articles/${feat.slug}/">Read the first page</a> <a class="btn ghost" href="#signup">Join the list</a></p>
   </div>
 </section>
 <section class="band">
-  <div class="wrap narrow"><p class="quote">“The title gets to be rude. The writing has to be fair.”</p>
-  <p>Provocative titles, kind and useful pages. We challenge the story you tell yourself, never your basic worth.</p></div>
+  <div class="wrap narrow"><p class="quote">Short books about the beliefs that helped us get here—and whether they deserve to come with us.</p>
+  <p>We challenge the story you tell yourself, never your basic worth. <a href="${root}about/#the-editorial-rule">Read our editorial rule</a>.</p></div>
 </section>
 <section class="wrap latest" aria-labelledby="latest-h">
   <h2 id="latest-h">Start here</h2>
@@ -314,7 +313,7 @@ ${signupBlock(root)}`;
 <p>Each book takes one belief that probably served you well and asks whether it still deserves a seat at the table:</p>
 <ul><li>Dependable, until it becomes saying yes to everything.</li><li>Ambitious, until it becomes never having enough.</li><li>Persistent, until it becomes refusing to leave a bad situation.</li><li>Independent, until it becomes refusing help.</li><li>Honest, until the truth becomes an excuse for cruelty.</li><li>Helpful, until it becomes controlling other people.</li></ul>
 <p>The question isn’t always “What’s wrong with you?” Sometimes it’s: <em>what are you still doing that no longer makes sense?</em></p>
-<h2>The one rule</h2>
+<h2 id="the-editorial-rule">The editorial rule</h2>
 <blockquote><p><strong>The title gets to be rude. The writing has to be fair.</strong></p></blockquote>
 <p>That means we challenge behaviors and beliefs, not anyone’s basic worth. We’re funny through recognition, not by humiliating somebody. We’d rather be confident in the observation than loud about it. And every piece has to leave room for the times the provocative title <em>isn’t</em> true.</p>
 <h2>The promise</h2>
