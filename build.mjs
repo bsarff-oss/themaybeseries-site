@@ -94,8 +94,8 @@ function signupBlock(root, id = 'signup') {
 </section>`;
 }
 
-function layout({ depth, title, description, canonicalPath, body, type = 'website', jsonld = [], noindex = false, bodyClass = '', ogImage = '/assets/og.png' }) {
-  const root = rel(depth);
+function layout({ rootOverride, depth, title, description, canonicalPath, body, type = 'website', jsonld = [], noindex = false, bodyClass = '', ogImage = '/assets/og.png' }) {
+  const root = rootOverride || rel(depth);
   const url = SITE + canonicalPath;
   const fullTitle = title === cfg.siteName ? `${cfg.siteName}: short books for becoming more honest and more free` : `${title} | ${cfg.siteName}`;
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
@@ -331,15 +331,15 @@ ${signupBlock(root)}`;
 }
 
 // ---------- 404 ----------
-write('404.html', layout({ depth: 0, title: 'Page not found', description: 'That page doesn’t exist. Maybe it never did.', canonicalPath: '/404.html', noindex: true,
-  body: `<section class="page-head"><div class="wrap"><p class="eyebrow">404</p><h1>Maybe that page doesn’t exist.</h1><p class="lede">Maybe the link is old. Maybe we moved it. Either way, <a href="/">the home page</a> and <a href="/library/">the library</a> are real.</p></div></section>`,
-  // 404 may be served at any path, so use absolute asset paths via <base>
-}).replace('<head>', '<head>\n<base href="/">'));
+write('404.html', layout({ rootOverride: SITE + '/', depth: 0, title: 'Page not found', description: 'That page doesn’t exist. Maybe it never did.', canonicalPath: '/404.html', noindex: true,
+  body: `<section class="page-head"><div class="wrap"><p class="eyebrow">404</p><h1>Maybe that page doesn’t exist.</h1><p class="lede">Maybe the link is old. Maybe we moved it. Either way, <a href="${SITE}/">the home page</a> and <a href="${SITE}/library/">the library</a> are real.</p></div></section>`,
+  // 404 may be served from any path, so it uses absolute URLs (rootOverride) instead of relative ones
+}));
 
 // ---------- sitemap, robots, feed, cname ----------
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([p, d]) => `  <url><loc>${SITE}${p}</loc><lastmod>${d}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>${esc(cfg.siteName)}</title><link>${SITE}/</link><description>${esc(cfg.description)}</description><language>en-us</language><atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n${articles.slice(0, 20).map((a) => `<item><title>${esc(a.title)}</title><link>${SITE}${articleUrl(a)}</link><guid>${SITE}${articleUrl(a)}</guid><pubDate>${new Date(a.date + 'T12:00:00Z').toUTCString()}</pubDate><description>${esc(a.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
-if (cfg.emitCnameFile) write('CNAME', cfg.cnameValue + '\n');
+if (cfg.emitCnameFile) write('CNAME', cfg.cnameValue); // no trailing newline: byte-identical to the file GitHub created
 write('.nojekyll', '');
 console.log(`Built ${articles.length} article(s), ${themes.length} themes, ${urls.length} sitemap URLs -> ${path.relative(process.cwd(), OUT) || OUT}`);

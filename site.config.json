@@ -7,7 +7,7 @@
   "locale": "en_US",
   "ogImage": false,
   "_ogImageNote": "Set true once assets/og.png can be committed (the GitHub connector pushes text only, so it needs a normal git push).",
-  "emitCnameFile": false,
+  "emitCnameFile": true,
   "cnameValue": "themaybeseries.com",
   "signup": {
     "_README": "EMAIL SIGNUP CONFIG. Leave provider empty until Bryan picks and creates a free email account. Then fill in the fields for ONE provider and rebuild (node build.mjs). While 'action' is empty, the public site shows a 'list opens soon' note instead of a broken form.",
