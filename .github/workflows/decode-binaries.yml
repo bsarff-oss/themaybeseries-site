@@ -1,0 +1,53 @@
+# One-shot helper: the GitHub MCP connector can only push text, so images
+# are committed first as base64 under tools/binaries/ and this workflow
+# writes the real files onto main. Safe to delete after those files exist.
+name: Decode binary assets
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/binaries/**'
+      - '.github/workflows/decode-binaries.yml'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 images into assets and docs
+        run: |
+          set -euo pipefail
+          mkdir -p assets/covers docs/assets/covers
+          base64 -d tools/binaries/og.jpg.b64 > assets/og.jpg
+          cp assets/og.jpg docs/assets/og.jpg
+          base64 -d tools/binaries/maybe-youre-the-asshole.jpg.b64 > assets/covers/maybe-youre-the-asshole.jpg
+          cp assets/covers/maybe-youre-the-asshole.jpg docs/assets/covers/maybe-youre-the-asshole.jpg
+          base64 -d tools/binaries/maybe-youre-the-asshole.webp.b64 > assets/covers/maybe-youre-the-asshole.webp
+          cp assets/covers/maybe-youre-the-asshole.webp docs/assets/covers/maybe-youre-the-asshole.webp
+          # Sanity-check magic bytes so we never commit garbage
+          python3 - << 'PY'
+          from pathlib import Path
+          checks = {
+            'assets/og.jpg': b'\xff\xd8\xff',
+            'assets/covers/maybe-youre-the-asshole.jpg': b'\xff\xd8\xff',
+            'assets/covers/maybe-youre-the-asshole.webp': b'RIFF',
+          }
+          for path, magic in checks.items():
+              data = Path(path).read_bytes()
+              if not data.startswith(magic):
+                  raise SystemExit(f'{path} is not a valid image (got {data[:8]!r})')
+              print(f'ok {path} {len(data)} bytes')
+          PY
+      - name: Commit decoded images if they changed
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/og.jpg docs/assets/og.jpg assets/covers docs/assets/covers
+          if git diff --cached --quiet; then
+            echo "No binary changes to commit"
+            exit 0
+          fi
+          git commit -m "Add Book 1 cover and Open Graph image"
+          git push
