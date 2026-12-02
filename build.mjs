@@ -10,6 +10,7 @@ const OUT = path.join(ROOT, 'docs');
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
 const themes = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/themes.json'), 'utf8'));
 const SITE = cfg.siteUrl.replace(/\/$/, '');
+const OG_IMAGE = '/assets/og.jpg';
 const YEAR = new Date().getFullYear();
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -111,7 +112,7 @@ function signupBlock(root, id = 'signup') {
 </section>`;
 }
 
-function layout({ rootOverride, depth, title, description, canonicalPath, body, type = 'website', jsonld = [], noindex = false, bodyClass = '', ogImage = '/assets/og.png' }) {
+function layout({ rootOverride, depth, title, description, canonicalPath, body, type = 'website', jsonld = [], noindex = false, bodyClass = '', ogImage = OG_IMAGE }) {
   const root = rootOverride || rel(depth);
   const url = SITE + canonicalPath;
   const fullTitle = title === cfg.siteName ? `${cfg.siteName}: short books for becoming more honest and more free` : `${title} | ${cfg.siteName}`;
@@ -206,7 +207,7 @@ const orgLD = { '@type': 'Organization', name: cfg.siteName, url: SITE + '/', pa
 // reset output (keep nothing stale)
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
-fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true, filter: (src) => cfg.ogImage || !src.endsWith('og.png') });
+fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true, filter: (src) => !src.endsWith('og.png') && (cfg.ogImage || !src.endsWith('og.jpg')) });
 const urls = []; // for sitemap: [path, lastmod]
 const latestDate = articles[0]?.date || new Date().toISOString().slice(0, 10);
 
@@ -311,7 +312,7 @@ ${a.html}
 <p class="fine">Part of the <a href="${root}themes/${t.slug}/">${esc(t.name)}</a> shelf. <a href="${root}about/">About the series and its one rule</a>.</p></aside>
 ${signupBlock(root)}`;
   write(`articles/${a.slug}/index.html`, layout({ depth: 2, title: a.title, description: a.description, canonicalPath: articleUrl(a), type: 'article', body,
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date, dateModified: a.date, inLanguage: 'en-US', url: SITE + articleUrl(a), mainEntityOfPage: SITE + articleUrl(a), articleSection: t.name, wordCount: a.words, ...(cfg.ogImage ? { image: SITE + '/assets/og.png' } : {}), author: { '@type': 'Organization', name: cfg.siteName, url: SITE + '/' }, publisher: { '@type': 'Organization', name: cfg.siteName, url: SITE + '/', parentOrganization: { '@type': 'Organization', name: cfg.publisher } } },
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.description, datePublished: a.date, dateModified: a.date, inLanguage: 'en-US', url: SITE + articleUrl(a), mainEntityOfPage: SITE + articleUrl(a), articleSection: t.name, wordCount: a.words, ...(cfg.ogImage ? { image: SITE + OG_IMAGE } : {}), author: { '@type': 'Organization', name: cfg.siteName, url: SITE + '/' }, publisher: { '@type': 'Organization', name: cfg.siteName, url: SITE + '/', parentOrganization: { '@type': 'Organization', name: cfg.publisher } } },
       crumbLD([['Home', '/'], ['Library', '/library/'], [a.title, articleUrl(a)]])] }));
   urls.push([articleUrl(a), a.date]);
 }
@@ -328,8 +329,14 @@ ${signupBlock(root)}`;
     ['Maybe That’s the Point', '', 'What are you expecting achievement to resolve that achievement cannot settle?', 'More deliberate purpose and significance.'],
     ['Maybe You Deserved That', '', 'How do you distribute blame, credit, consequences, and worth?', 'A fairer understanding of responsibility and accomplishment.']
   ];
+  const book1Cover = `<figure class="book-cover">
+      <picture>
+        <source type="image/webp" srcset="${root}assets/covers/maybe-youre-the-asshole.webp">
+        <img src="${root}assets/covers/maybe-youre-the-asshole.jpg" width="800" height="1067" alt="Cover of Maybe You’re the A$$hole: A Field Guide to Your Own Blind Spots, a Maybe Series book credited to Honestly, Maybe">
+      </picture>
+    </figure>`;
   const body = `<section class="page-head"><div class="wrap"><p class="eyebrow">Books</p><h1>The lineup, in development</h1><p class="lede">Short books, roughly 100 pages or fewer, each built around one substantial question. These are <strong>working titles</strong>. Nothing here is final, and the order isn’t settled.</p></div></section>
-<section class="wrap"><ol class="lineup">${lineup.map(([t, s, q, b], i) => `<li${i === 0 ? ' class="lead"' : ''}><h2>${esc(t)}</h2>${s ? `<p class="sub">${esc(s)}</p>` : ''}<p><strong>The question:</strong> ${esc(q)}</p><p><strong>What you get:</strong> ${esc(b)}</p>${i === 0 ? '<p class="fine">Front-runner for Book 1: a candidate, not a final decision.</p>' : ''}</li>`).join('')}</ol>
+<section class="wrap"><ol class="lineup">${lineup.map(([t, s, q, b], i) => `<li${i === 0 ? ' class="lead"' : ''}>${i === 0 ? `<div class="book-lead">${book1Cover}<div class="book-lead-copy">` : ''}<h2>${esc(t)}</h2>${s ? `<p class="sub">${esc(s)}</p>` : ''}<p><strong>The question:</strong> ${esc(q)}</p><p><strong>What you get:</strong> ${esc(b)}</p>${i === 0 ? '<p class="fine">Front-runner for Book 1: a candidate, not a final decision.</p></div></div>' : ''}</li>`).join('')}</ol>
 <p>Two books pull against each other on purpose. <em>Maybe You’re the A$$hole</em> says: stop giving away all your responsibility. <em>Maybe You Deserve Better</em> says: stop taking responsibility for everything. Together they ask the series’ unifying question: <strong>what is mine to change, and what is not mine to carry?</strong></p></section>
 ${signupBlock(root)}`;
   write('books/index.html', layout({ depth: 1, title: 'The Books (in development)', description: 'The Maybe Series lineup of short books in development, starting with Maybe You’re the A$$hole: A Field Guide to Your Own Blind Spots. Working titles, not final.', canonicalPath: '/books/', body,

@@ -5,8 +5,8 @@
   "description": "The Maybe Series is a set of short, funny, honest books and essays for capable adults who are starting to question the terms of the deal. Become more honest so you can become more free.",
   "publisher": "Sunrise Consulting",
   "locale": "en_US",
-  "ogImage": false,
-  "_ogImageNote": "Set true once assets/og.png can be committed (the GitHub connector pushes text only, so it needs a normal git push).",
+  "ogImage": true,
+  "_ogImageNote": "Default share image is assets/og.jpg (1200x630). Book 1 cover is assets/covers/maybe-youre-the-asshole.{jpg,webp}.",
   "emitCnameFile": true,
   "cnameValue": "themaybeseries.com",
   "signup": {
