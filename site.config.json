@@ -10,15 +10,18 @@
   "emitCnameFile": true,
   "cnameValue": "themaybeseries.com",
   "signup": {
-    "_README": "EMAIL SIGNUP CONFIG. Leave provider empty until Bryan picks and creates a free email account. Then fill in the fields for ONE provider and rebuild (node build.mjs). While 'action' is empty, the public site shows a 'list opens soon' note instead of a broken form.",
-    "provider": "",
-    "action": "",
+    "_README": "Kit form 10275390. The public site posts first name, last name, and email to Kit with no JavaScript. Last name is sent as fields[last_name]; Kit only stores it if a custom field named Last name exists in the account. After submit, Kit currently shows its own success page unless the form's Settings > General redirect is set to thanksUrl.",
+    "provider": "kit",
+    "action": "https://app.kit.com/forms/10275390/subscriptions",
     "method": "post",
-    "emailField": "email",
+    "emailField": "email_address",
+    "firstNameField": "fields[first_name]",
+    "lastNameField": "fields[last_name]",
+    "thanksUrl": "https://themaybeseries.com/thanks/",
     "hiddenFields": {},
     "examples": {
       "buttondown": { "action": "https://buttondown.com/api/emails/embed-subscribe/YOUR_USERNAME", "emailField": "email", "hiddenFields": { "embed": "1" } },
-      "kit": { "action": "https://app.kit.com/forms/YOUR_FORM_ID/subscriptions", "emailField": "email_address", "hiddenFields": {} }
+      "kit": { "action": "https://app.kit.com/forms/YOUR_FORM_ID/subscriptions", "emailField": "email_address", "firstNameField": "fields[first_name]", "lastNameField": "fields[last_name]", "hiddenFields": {} }
     }
   },
   "analytics": { "_README": "No analytics yet. Cloudflare Web Analytics / Plausible etc. would add a script tag; decide later.", "snippet": "" }

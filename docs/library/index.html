@@ -47,8 +47,26 @@
   <div class="wrap narrow">
     <p class="eyebrow">The list</p>
     <h2 id="signup-h">Get the next page, and the book news.</h2>
-    <p>One short note when there’s something worth reading. No streaks, no guilt, no “last chance.” Unsubscribe whenever.</p>
-    <p class="soon" role="status"><strong>The email list opens soon.</strong> In the meantime, the <a href="../feed.xml">RSS feed</a> will tell you when a new page goes up.</p>
+    <p>One short note when there’s something worth reading. No streaks, no guilt, no “last chance.”</p>
+    <form action="https://app.kit.com/forms/10275390/subscriptions" method="post" class="signup-form" accept-charset="utf-8">
+      <div class="names">
+        <div class="field">
+          <label for="signup-first">First name</label>
+          <input id="signup-first" type="text" name="fields[first_name]" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="signup-last">Last name</label>
+          <input id="signup-last" type="text" name="fields[last_name]" autocomplete="family-name" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="signup-email">Email</label>
+        <input id="signup-email" type="email" name="email_address" autocomplete="email" required>
+      </div>
+      
+      <button type="submit" class="btn">Sign me up</button>
+      <p class="fine">No spam. Unsubscribe anytime.</p>
+    </form>
   </div>
 </section>
 </main>

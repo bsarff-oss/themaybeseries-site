@@ -35,7 +35,7 @@ Repo: `bsarff-oss/themaybeseries-site` (public). Local working copy: `/workspace
 
 - Preview URL (before DNS): `https://bsarff-oss.github.io/themaybeseries-site/`. All internal links are relative, so it works there and on the custom domain.
 - Canonicals, sitemap and Open Graph URLs always use `https://themaybeseries.com` (from `site.config.json`).
-- **Email signup:** `site.config.json` → `signup`. Empty `action` = the page shows "The email list opens soon." Set `action` (and `emailField`/`hiddenFields`) from `signup.examples`, rebuild, deploy.
+- **Email signup:** Kit form `10275390` is wired in `site.config.json` → `signup`. The site posts first name, last name, and email (no JavaScript) to `https://app.kit.com/forms/10275390/subscriptions`. Empty `action` would hide the form again. After a successful signup, Kit shows its own success page until the form’s Settings → General redirect is set to `https://themaybeseries.com/thanks/`.
 - **OG image:** `assets/og.png` exists but `ogImage` is `false` until it can be pushed with real git (binary). Then set `"ogImage": true`.
 - **Custom domain:** after Bryan sets DNS and the custom domain in GitHub Pages settings, set `"emitCnameFile": true` in `site.config.json`, rebuild, deploy.
 - Never publish the same slug twice. Never edit published URLs. Stop and report if the build or check fails; don't publish a broken page.

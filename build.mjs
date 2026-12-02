@@ -80,15 +80,32 @@ function signupBlock(root, id = 'signup') {
   const s = cfg.signup || {};
   const live = !!s.action;
   const hidden = Object.entries(s.hiddenFields || {}).map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join('');
+  const firstName = s.firstNameField || 'fields[first_name]';
+  const lastName = s.lastNameField || 'fields[last_name]';
+  const emailName = s.emailField || 'email_address';
   return `<section class="signup" id="${id}" aria-labelledby="${id}-h">
   <div class="wrap narrow">
     <p class="eyebrow">The list</p>
     <h2 id="${id}-h">Get the next page, and the book news.</h2>
-    <p>One short note when there’s something worth reading. No streaks, no guilt, no “last chance.” Unsubscribe whenever.</p>
-    ${live ? `<form action="${esc(s.action)}" method="${esc(s.method || 'post')}" class="signup-form">
-      <label for="${id}-email">Email address</label>
-      <div class="row"><input id="${id}-email" type="email" name="${esc(s.emailField || 'email')}" autocomplete="email" required placeholder="you@example.com">${hidden}<button type="submit">Sign me up</button></div>
-      <p class="fine">We’ll only use your address for the Maybe Series. No spam.</p>
+    <p>One short note when there’s something worth reading. No streaks, no guilt, no “last chance.”</p>
+    ${live ? `<form action="${esc(s.action)}" method="${esc(s.method || 'post')}" class="signup-form" accept-charset="utf-8">
+      <div class="names">
+        <div class="field">
+          <label for="${id}-first">First name</label>
+          <input id="${id}-first" type="text" name="${esc(firstName)}" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="${id}-last">Last name</label>
+          <input id="${id}-last" type="text" name="${esc(lastName)}" autocomplete="family-name" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="${id}-email">Email</label>
+        <input id="${id}-email" type="email" name="${esc(emailName)}" autocomplete="email" required>
+      </div>
+      ${hidden}
+      <button type="submit" class="btn">Sign me up</button>
+      <p class="fine">No spam. Unsubscribe anytime.</p>
     </form>` : `<p class="soon" role="status"><strong>The email list opens soon.</strong> In the meantime, the <a href="${root}feed.xml">RSS feed</a> will tell you when a new page goes up.</p>`}
   </div>
 </section>`;
@@ -327,6 +344,22 @@ ${signupBlock(root)}`;
   write('about/index.html', layout({ depth: 1, title: 'About the series and its one rule', description: 'The Maybe Series: short books about the beliefs that helped us get here and whether they deserve to come with us. The one rule: the title gets to be rude, the writing has to be fair.', canonicalPath: '/about/', body,
     jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About The Maybe Series', url: SITE + '/about/', isPartOf: { '@type': 'WebSite', name: cfg.siteName, url: SITE + '/' } }, crumbLD([['Home', '/'], ['About', '/about/']])] }));
   urls.push(['/about/', latestDate]);
+}
+
+// ---------- thanks (post-signup landing; Kit redirects here only after Bryan sets it in form settings) ----------
+{
+  const root = rel(1);
+  const body = `<section class="page-head"><div class="wrap narrow">
+    <p class="eyebrow">The list</p>
+    <h1>Check your email.</h1>
+    <p class="lede">If you just joined the list, look for a confirmation note from us and click the link in it. That’s how we know the address is really yours.</p>
+    <p>No spam. Unsubscribe anytime. In the meantime, the <a href="${root}">home page</a> and the <a href="${root}library/">library</a> are here.</p>
+  </div></section>`;
+  write('thanks/index.html', layout({
+    depth: 1, title: 'Check your email',
+    description: 'Thanks for joining The Maybe Series list. Check your email and click the confirmation link to finish signing up.',
+    canonicalPath: '/thanks/', body, noindex: true
+  }));
 }
 
 // ---------- 404 ----------
