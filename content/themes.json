@@ -1,0 +1,23 @@
+[
+  { "slug": "blind-spots", "name": "Blind Spots", "short": "The gap between intention and impact.",
+    "intro": "You call it high standards; they call it exhausting. You call it honest; they call it a lot. This shelf is about the distance between how you explain yourself and how you land, and what to do once you can see it.",
+    "book": "Maybe You’re the A$$hole", "next": ["Your apology has too many footnotes", "Being right is not a personality", "The common denominator has entered the room"] },
+  { "slug": "yes-to-everything", "name": "Yes to Everything", "short": "Dependable, until it means saying yes to everyone.",
+    "intro": "Being dependable is a virtue right up until it becomes a way of never disappointing anyone but yourself. This shelf is about boundaries, tolerating too much, and the difference between being kind and being available to everything.",
+    "book": "Maybe You Deserve Better", "next": ["What you’ve learned to tolerate", "Sometimes you’re not the a$$hole. You’re just saying no", "Responsibility versus a preference you’ve renamed"] },
+  { "slug": "never-enough", "name": "Never Enough", "short": "Ambitious, until nothing is ever enough.",
+    "intro": "Ambition built the life. Then it moved the finish line. This shelf is about defining enough on purpose, and letting yourself enjoy what you already built.",
+    "book": "Maybe Enough Is Enough", "next": ["What would make this complete?", "What you expect achievement to settle", "Credit you refuse to accept"] },
+  { "slug": "doing-it-alone", "name": "Doing It Alone", "short": "Independent, until you refuse help.",
+    "intro": "Self-reliance gets you far. Then it gets lonely and slow. This shelf is about the strange pride in doing everything yourself, and what it costs the people who would gladly help.",
+    "book": "A future volume", "next": ["When “I’ve got it” means “don’t look”", "Help you’d give but won’t take"] },
+  { "slug": "honesty-with-steel-toes", "name": "Honesty with Steel Toes", "short": "Honest, until truth becomes an excuse for cruelty.",
+    "intro": "Honesty is good. Honesty that arrives wearing steel-toed boots is mostly about you. This shelf is about telling the truth in a way that can actually be heard.",
+    "book": "Maybe You’re the A$$hole", "next": ["The difference between candid and cutting", "Truth, timing, and who it’s for"] },
+  { "slug": "helping-too-hard", "name": "Helping Too Hard", "short": "Helpful, until it becomes control.",
+    "intro": "Nobody asked you to fix it. This shelf is about advice that arrives uninvited, help that comes with strings, and the quiet control that hides inside being useful.",
+    "book": "Maybe You’re the A$$hole", "next": ["Nobody asked you to fix it", "Adult children and unsolicited advice"] },
+  { "slug": "staying-too-long", "name": "Staying Too Long", "short": "Persistent, until you can’t leave a bad deal.",
+    "intro": "Grit is great until it becomes a reason to defend a decision that stopped working. This shelf is about telling a rough week from a commitment that no longer makes sense.",
+    "book": "Maybe You Should Quit", "next": ["Rough week or wrong road?", "Honoring a commitment versus defending a decision"] }
+]
