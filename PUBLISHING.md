@@ -35,6 +35,9 @@ Repo: `bsarff-oss/themaybeseries-site` (public). Local working copy: `/workspace
 
 - Preview URL (before DNS): `https://bsarff-oss.github.io/themaybeseries-site/`. All internal links are relative, so it works there and on the custom domain.
 - Canonicals, sitemap and Open Graph URLs always use `https://themaybeseries.com` (from `site.config.json`).
+- **Analytics:** Every HTML page includes GoatCounter just before `</body>`, from the shared layout in `build.mjs`:
+  `<script data-goatcounter="https://themaybeseries.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
+  The same layout tags outbound links with `rel` containing `sponsored`, or with class `affiliate`, with `data-goatcounter-click` so GoatCounter records those as click events. Email signups: a `signup` event is sent on Kit form submit if the GoatCounter script has already loaded (it may miss a submit if the script is still loading). A pageview of `/thanks/` is the reliable confirmed-signup signal once the Kit form’s redirect is set to `https://themaybeseries.com/thanks/`. Stats: `https://themaybeseries.goatcounter.com`.
 - **Email signup:** Kit form `10275390` is wired in `site.config.json` → `signup`. The site posts first name, last name, and email (no JavaScript) to `https://app.kit.com/forms/10275390/subscriptions`. Empty `action` would hide the form again. After a successful signup, Kit shows its own success page until the form’s Settings → General redirect is set to `https://themaybeseries.com/thanks/`.
 - **OG image:** `assets/og.png` exists but `ogImage` is `false` until it can be pushed with real git (binary). Then set `"ogImage": true`.
 - **Custom domain:** after Bryan sets DNS and the custom domain in GitHub Pages settings, set `"emitCnameFile": true` in `site.config.json`, rebuild, deploy.

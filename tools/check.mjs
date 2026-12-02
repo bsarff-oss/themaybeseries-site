@@ -13,7 +13,7 @@ for (const f of html) {
   if (!/<link rel="canonical"/.test(t)) fail(`${rp}: canonical`);
   if (rp === '404.html') continue;
   for (const m of t.matchAll(/(?:href|src)="([^"#]+)(?:#[^"]*)?"/g)) {
-    const u = m[1]; if (/^(https?:|mailto:|data:)/.test(u)) continue;
+    const u = m[1]; if (/^(https?:|mailto:|data:|\/\/)/.test(u)) continue;
     let target = path.resolve(path.dirname(f), u); if (u.endsWith('/')) target = path.join(target, 'index.html');
     if (!fs.existsSync(target)) fail(`${rp}: broken link ${u}`);
   }

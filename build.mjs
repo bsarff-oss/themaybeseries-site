@@ -174,6 +174,23 @@ ${body}
     <p class="fine">&copy; ${YEAR} ${esc(cfg.publisher)}. Book titles on this site are working titles for books in development.</p>
   </div>
 </footer>
+<script>
+(function(){
+  var links=document.querySelectorAll('a[rel~="sponsored"],a.affiliate');
+  for (var i=0;i<links.length;i++){
+    var a=links[i];
+    if (!a.getAttribute('data-goatcounter-click')) a.setAttribute('data-goatcounter-click', a.href || 'affiliate');
+  }
+  document.addEventListener('submit', function(e){
+    var f=e.target;
+    if (!f || !f.classList || !f.classList.contains('signup-form')) return;
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({path:'signup', title:'Email signup', event:true});
+    }
+  }, true);
+})();
+</script>
+<script data-goatcounter="https://themaybeseries.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;
