@@ -1,0 +1,1 @@
+{ "name": "themaybeseries-site", "private": true, "type": "module", "scripts": { "build": "node build.mjs", "check": "node build.mjs && node tools/check.mjs", "new": "node tools/new-article.mjs" } }
