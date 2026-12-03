@@ -18,7 +18,7 @@ The title gets to be rude. The writing has to be fair. So before the list, three
 
 1. **This is about behavior, not worth.** Nobody here is a bad person. We’re looking at habits you’ve been defending.
 2. **“We” goes first.** If you’re looking for a writer who finally figured out what’s wrong with everybody else, this is the wrong shelf.
-3. **It might not be you.** There is a section near the end called “When it really isn’t you.” Read it. It matters as much as the list.
+3. **It might not be you.** There is a section near the end called “When it really isn’t you.” It matters as much as the list.
 
 ## Why you can’t just see it
 
@@ -28,7 +28,7 @@ In a 2002 set of studies at Stanford, Emily Pronin, Daniel Lin, and Lee Ross fou
 
 Self-awareness has the same trouble. Organizational psychologist Tasha Eurich’s research program found that although about 95% of people think they’re self-aware, only 10 to 15% actually are by her criteria. She gives that range as an estimate rather than an exact figure, and the research mostly studied workplaces. Even so, the direction is hard to wave away. ([Eurich, *Harvard Business Review*, 2018](https://hbr.org/2018/10/working-with-people-who-arent-self-aware))
 
-So the point isn’t that you’re uniquely oblivious. It’s that nobody’s view of themselves is clean. The signs below are a way of borrowing other people’s eyes.
+You aren’t uniquely oblivious. Nobody’s view of themselves is clean, and the signs below are a way of borrowing other people’s eyes.
 
 ## 1. You keep saying “I’m just being honest”
 
@@ -77,7 +77,7 @@ Your boss, your sister, and your last two coworkers have all described you in ne
 
 ## 6. You call it a joke, and nobody laughs
 
-Sarcasm, teasing, a dry email. You know what you meant. That’s exactly the trap.
+Sarcasm, teasing, a dry email. You know what you meant, and that’s the trap.
 
 In a set of five experiments on email, Justin Kruger and colleagues found that people tend to believe they communicate tone, such as sarcasm or humor, better than they do. Their explanation is egocentrism: because you know what you meant, it’s hard to hear your message the way someone without that knowledge will. ([Kruger, Epley, Parker & Ng, *Journal of Personality and Social Psychology*, 2005](https://web-docs.stern.nyu.edu/pa/kruger_email_ego.pdf))
 
@@ -97,11 +97,11 @@ You hate it when people interrupt, except when you’re excited. You can’t sta
 
 ## When it really isn’t you
 
-Here is the part that keeps this from turning into a pile-on, and it’s the part considerate readers most need.
+This section keeps the list from turning into a pile-on.
 
 Taking responsibility is not the same as accepting everybody else’s blame. Someone being unhappy with your decision does not mean your decision was wrong. Saying no to a request, holding a boundary, or declining to be the permanent fixer can make people uncomfortable without making you the a$$hole.
 
-If you read the list above and thought “great, one more reason to apologize to everyone,” that’s a sign you may need the other half of this conversation. Sometimes the work isn’t softening. It’s learning to stand there while someone is disappointed.
+If you read the list above and thought “great, one more reason to apologize to everyone,” that’s a sign you may need the other half of this conversation. Sometimes the work is learning to stand there while someone is disappointed, without rushing to fix it.
 
 A rough way to tell the difference:
 
@@ -120,9 +120,7 @@ Not a life overhaul. One conversation.
 3. Then do the hard part: say “Thank you,” and don’t explain, defend, or correct the record. You can disagree tomorrow. Today you’re collecting information.
 4. Afterward, ask yourself which part is true, which part is partly true, and which part isn’t yours to carry.
 
-You’re not trying to become a different person. You’re trying to get curious about one habit you’ve been defending.
-
-Start with the one you’re already preparing an argument for.
+Start with the habit you’re already preparing an argument for.
 
 ## Sources and notes
 

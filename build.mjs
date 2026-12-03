@@ -19,11 +19,14 @@ const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { 
 // ---------- tiny markdown ----------
 function inline(s) {
   s = esc(s);
-  s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+|\/[^)\s]*|#[^)\s]*)\)/g, (m, t, u) => {
+  // Links: [text](url). Any URL except javascript:, including relative ones like ../slug/ and
+  // URLs with one level of balanced parentheses, e.g. https://en.wikipedia.org/wiki/Foo_(bar).
+  s = s.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, t, u) => {
+    if (/^javascript:/i.test(u)) return m;
     const ext = /^https?:/.test(u);
     return `<a href="${u}"${ext ? ' rel="noopener" target="_blank"' : ''}>${t}</a>`;
   });
-  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>');
   return s;
 }
 function md(src) {
