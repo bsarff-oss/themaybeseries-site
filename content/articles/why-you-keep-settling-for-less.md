@@ -12,7 +12,7 @@ It happens a little at a time. You stop bringing up the thing that bothers you b
 
 Then one day you notice that “fine” has quietly become the whole deal.
 
-This piece is from the shelf of **Maybe You Deserve Better**, a working title for a book in development. It’s the counterweight to *Maybe You’re the A$$hole*. That book says: stop handing all your responsibility to other people. This one says: stop carrying responsibility for everything.
+There’s another side to the honesty this series asks for. One side says: stop handing all your responsibility to other people. This one says: stop carrying responsibility for everything.
 
 The title gets to be rude. The writing has to be fair. So let’s get the fair part on the table first.
 
@@ -95,4 +95,3 @@ Start with the “fine” you said fastest.
 - Stephanie S. Spielmann, Geoff MacDonald, Jessica A. Maxwell, Samantha Joel, Diana Peragine, Amy Muise, Emily A. Impett. “[Settling for Less Out of Fear of Being Single](https://doi.org/10.1037/a0034628).” *Journal of Personality and Social Psychology*, 105(6), 1049–1073, 2013. The related [doctoral thesis abstract](http://hdl.handle.net/1807/36003) (Spielmann, University of Toronto, 2013) summarizes the same studies.
 - Caryl E. Rusbult. “[Commitment and Satisfaction in Romantic Associations: A Test of the Investment Model](https://faculty.wcas.northwestern.edu/eli-finkel/documents/6_Rusbult1980_JournalOfExperimentalSocialPsychology.pdf).” *Journal of Experimental Social Psychology*, 16, 172–186, 1980.
 - The standard-versus-demand distinction, the list of signs, and the weekly exercise are this series’ own editorial tools, not findings from the studies above.
-- *Maybe You Deserve Better* is a working title for a book in development. Nothing here is final.

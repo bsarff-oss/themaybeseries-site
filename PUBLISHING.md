@@ -14,7 +14,7 @@ Repo: `bsarff-oss/themaybeseries-site` (public). Local working copy: `/workspace
    Theme slugs (see `content/themes.json`): `blind-spots`, `yes-to-everything`, `never-enough`, `doing-it-alone`, `honesty-with-steel-toes`, `helping-too-hard`, `staying-too-long`.
    This creates `content/articles/<slug>.md` with front matter.
 3. **Write it** (replace every placeholder line). Front matter fields: `title`, `slug`, `theme`, `date` (YYYY-MM-DD, today in America/Chicago), `description` (110–160 characters, no hype), `dek` (1–2 sentences for cards). Body is Markdown: `##`/`###` headings, paragraphs, `-` and `1.` lists, `>` quotes, `**bold**`, `*italic*`, `[text](https://…)`.
-4. **Voice check.** Plainspoken, self-aware, funny, direct, warm, occasionally confrontational, always fair. Rule: *The title gets to be rude. The writing has to be fair.* Challenge behavior, not worth. Include a "when this isn't you" note. End with one small, modest action.
+4. **Voice check.** Plainspoken, self-aware, funny, direct, warm, occasionally confrontational, always fair. Rule: *The title gets to be rude. The writing has to be fair.* Challenge behavior, not worth. Include a "when this isn't you" note. End with one small, modest action. **Standalone articles.** New posts are standalone articles, not chapters or excerpts. Do not add a “from the book” intro, a “working title for a book in development” note, or a related-book line. Only the first article (`signs-you-might-be-creating-the-friction`) keeps its book framing.
 5. **Facts and sources.** Every statistic, study, or quote needs a link to a source you actually opened, listed under `## Sources and notes`. No invented anecdotes, no made-up personal stories attributed to Bryan. Use "picture this" composites, labeled as such. If a claim can't be sourced, cut it. Book titles are *working titles*; don't present them as final.
 6. **Build and check.**
    ```bash
@@ -42,4 +42,5 @@ Repo: `bsarff-oss/themaybeseries-site` (public). Local working copy: `/workspace
 - **OG / share image:** `assets/og.jpg` (1200×630, Book 1 cover on cream with the series name). Default `og:image` / `twitter:image` on every page when `ogImage` is `true`. Book 1 cover on `/books/`: `assets/covers/maybe-youre-the-asshole.{jpg,webp}` (800px wide).
 - **Custom domain:** after Bryan sets DNS and the custom domain in GitHub Pages settings, set `"emitCnameFile": true` in `site.config.json`, rebuild, deploy.
 - Never publish the same slug twice. Never edit published URLs. Stop and report if the build or check fails; don't publish a broken page.
+- **Standalone articles:** new posts stand on their own. No “from the book” intro, no “working title for a book in development” note, and no related-book line. Only the first article (`signs-you-might-be-creating-the-friction`) keeps its book framing.
 - Nightly runs should be quiet: only tell Bryan if something failed or needs him.
