@@ -131,6 +131,7 @@ function layout({ rootOverride, depth, title, description, canonicalPath, body, 
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <meta name="theme-color" content="#f5efe3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="p:domain_verify" content="7800475ba26c6d4be91b3fd7504ff7a5"/>
 <meta property="og:site_name" content="${esc(cfg.siteName)}">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
